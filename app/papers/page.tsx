@@ -3,6 +3,7 @@
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Accordion from '../components/Accordion';
+import Link from 'next/link';
 
 type Summary = {
   summaryPath: string;
@@ -46,9 +47,9 @@ function PapersContent() {
       <header className="header">
         <div className="logo">AIR PAPERS</div>
         <nav className="nav">
-          <a href="/">Home</a>
-          <a href="/papers">Papers</a>
-          <a href="/about">About</a>
+          <Link href="/">Home</Link>
+          <Link href="/papers">Papers</Link>
+          <Link href="/about">About</Link> {/* ✅ Added About link */}
         </nav>
       </header>
 
