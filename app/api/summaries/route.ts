@@ -63,7 +63,7 @@ export async function GET() {
     return NextResponse.json(summaries);
   } catch (err) {
     return NextResponse.json(
-      { error: 'Failed to fetch summaries' },
+      { error: `Failed to fetch summaries${err}` },
       { status: 500 }
     );
   }
