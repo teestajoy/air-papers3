@@ -1,6 +1,5 @@
 'use client';
 
-// ✅ Added imports
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Accordion from '../components/Accordion';
