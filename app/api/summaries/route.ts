@@ -5,9 +5,23 @@ import { neuralNuggets } from '@/src/db/schema';
 import { marked } from 'marked';
 import 'dotenv/config';
 
+export const getGCPCredentials = () => {
+  // for Vercel, use environment variables
+  return process.env.GCP_PRIVATE_KEY
+    ? {
+        credentials: {
+          client_email: process.env.GCP_SERVICE_ACCOUNT_EMAIL,
+          private_key: process.env.GCP_PRIVATE_KEY,
+        },
+        projectId: process.env.GCP_PROJECT_ID,
+      }
+      // for local development, use gcloud CLI
+    : {};
+};
+
 const db = drizzle(process.env.DATABASE_URL!);
 const bucketName = process.env.GCS_BUCKET_NAME!;
-const storage = new Storage();
+const storage = new Storage(getGCPCredentials());
 
 type Summary = {
   pdflink: string;
