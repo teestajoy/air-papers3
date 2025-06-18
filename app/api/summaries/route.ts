@@ -5,8 +5,8 @@ import { neuralNuggets } from '@/src/db/schema';
 import { marked } from 'marked';
 import 'dotenv/config';
 
-export const getGCPCredentials = () => {
-  // for Vercel, use environment variables
+// ✅ Move getGCPCredentials here as a local helper function
+function getGCPCredentials() {
   return process.env.GCP_PRIVATE_KEY
     ? {
         credentials: {
@@ -15,9 +15,8 @@ export const getGCPCredentials = () => {
         },
         projectId: process.env.GCP_PROJECT_ID,
       }
-      // for local development, use gcloud CLI
     : {};
-};
+}
 
 const db = drizzle(process.env.DATABASE_URL!);
 const bucketName = process.env.GCS_BUCKET_NAME!;
@@ -77,8 +76,8 @@ export async function GET() {
     return NextResponse.json(summaries);
   } catch (err) {
     return NextResponse.json(
-      { error: `Failed to fetch summaries${err}` },
+      { error: `Failed to fetch summaries: ${err}` },
       { status: 500 }
     );
   }
-} 
+}
