@@ -5,9 +5,22 @@ import { neuralNuggets } from '@/src/db/schema';
 import { marked } from 'marked';
 import 'dotenv/config';
 
+// ✅ Move getGCPCredentials here as a local helper function
+function getGCPCredentials() {
+  return process.env.GCP_PRIVATE_KEY
+    ? {
+        credentials: {
+          client_email: process.env.GCP_SERVICE_ACCOUNT_EMAIL,
+          private_key: process.env.GCP_PRIVATE_KEY,
+        },
+        projectId: process.env.GCP_PROJECT_ID,
+      }
+    : {};
+}
+
 const db = drizzle(process.env.DATABASE_URL!);
 const bucketName = process.env.GCS_BUCKET_NAME!;
-const storage = new Storage();
+const storage = new Storage(getGCPCredentials());
 
 type Summary = {
   pdflink: string;
@@ -63,8 +76,8 @@ export async function GET() {
     return NextResponse.json(summaries);
   } catch (err) {
     return NextResponse.json(
-      { error: `Failed to fetch summaries${err}` },
+      { error: `Failed to fetch summaries: ${err}` },
       { status: 500 }
     );
   }
-} 
+}
