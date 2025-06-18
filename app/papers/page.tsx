@@ -1,6 +1,6 @@
 'use client';
-
-import { useEffect, useState } from 'react';
+// ✅ Added About link
+import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Accordion from '../components/Accordion';
 import Link from 'next/link';
@@ -14,7 +14,7 @@ type Summary = {
 
 const ITEMS_PER_PAGE = 25;
 
-export default function PapersPage() {
+function PapersContent() {
   const [summaries, setSummaries] = useState<Summary[]>([]);
   const [loading, setLoading] = useState(true);
   const searchParams = useSearchParams();
@@ -89,5 +89,13 @@ export default function PapersPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+export default function PapersPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <PapersContent />
+    </Suspense>
   );
 }
